@@ -8,6 +8,7 @@ import ActsOverview from '@/components/narrative/acts-overview';
 import MetricsDashboard from '@/components/narrative/metrics-dashboard';
 import TensionGraph from '@/components/narrative/tension-graph';
 import PsychologyAnalysis from '@/components/narrative/psychology-analysis';
+import IntegratedSystem from '@/components/narrative/integrated-system';
 
 export default function NarrativeVisualization() {
   const [selectedWeek, setSelectedWeek] = useState(1);
@@ -24,8 +25,9 @@ export default function NarrativeVisualization() {
           </p>
         </header>
 
-        <Tabs defaultValue="timeline" className="w-full">
-          <TabsList className="grid grid-cols-6 w-full mb-8 bg-gray-800/50">
+        <Tabs defaultValue="integrated" className="w-full">
+          <TabsList className="grid grid-cols-7 w-full mb-8 bg-gray-800/50">
+            <TabsTrigger value="integrated">Sistema Integrado</TabsTrigger>
             <TabsTrigger value="timeline">Timeline</TabsTrigger>
             <TabsTrigger value="acts">Atos</TabsTrigger>
             <TabsTrigger value="characters">Personagens</TabsTrigger>
@@ -33,6 +35,10 @@ export default function NarrativeVisualization() {
             <TabsTrigger value="tension">Tensão</TabsTrigger>
             <TabsTrigger value="metrics">Métricas</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="integrated" className="space-y-6">
+            <IntegratedSystem />
+          </TabsContent>
 
           <TabsContent value="timeline" className="space-y-6">
             <TimelineView selectedWeek={selectedWeek} onWeekSelect={setSelectedWeek} />
