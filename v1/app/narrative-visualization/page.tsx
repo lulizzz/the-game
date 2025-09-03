@@ -7,6 +7,7 @@ import CharacterNetwork from '@/components/narrative/character-network';
 import ActsOverview from '@/components/narrative/acts-overview';
 import MetricsDashboard from '@/components/narrative/metrics-dashboard';
 import TensionGraph from '@/components/narrative/tension-graph';
+import PsychologyAnalysis from '@/components/narrative/psychology-analysis';
 
 export default function NarrativeVisualization() {
   const [selectedWeek, setSelectedWeek] = useState(1);
@@ -19,15 +20,16 @@ export default function NarrativeVisualization() {
             THE GAME - Visualização Narrativa
           </h1>
           <p className="text-gray-400 text-lg">
-            Arquitetura completa da investigação serial killer em 28 semanas
+            Arquitetura completa da investigação serial killer com análise psicológica detalhada - 12 semanas compactas
           </p>
         </header>
 
         <Tabs defaultValue="timeline" className="w-full">
-          <TabsList className="grid grid-cols-5 w-full mb-8 bg-gray-800/50">
+          <TabsList className="grid grid-cols-6 w-full mb-8 bg-gray-800/50">
             <TabsTrigger value="timeline">Timeline</TabsTrigger>
             <TabsTrigger value="acts">Atos</TabsTrigger>
             <TabsTrigger value="characters">Personagens</TabsTrigger>
+            <TabsTrigger value="psychology">Psicologia</TabsTrigger>
             <TabsTrigger value="tension">Tensão</TabsTrigger>
             <TabsTrigger value="metrics">Métricas</TabsTrigger>
           </TabsList>
@@ -42,6 +44,10 @@ export default function NarrativeVisualization() {
 
           <TabsContent value="characters" className="space-y-6">
             <CharacterNetwork />
+          </TabsContent>
+
+          <TabsContent value="psychology" className="space-y-6">
+            <PsychologyAnalysis />
           </TabsContent>
 
           <TabsContent value="tension" className="space-y-6">

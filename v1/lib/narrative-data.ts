@@ -28,6 +28,16 @@ export interface Character {
   infoType?: 'truth' | 'intentional_lie' | 'accidental_lie' | 'neutral' | 'commercial';
   relationships: { characterId: string; type: string }[];
   trustLevel: number;
+  psychologyProfile: PsychologyProfile;
+}
+
+export interface PsychologyProfile {
+  coreState: string;
+  traumaResponse?: 'denial' | 'anxiety' | 'hypervigilance' | 'breakdown';
+  copingMechanisms: string[];
+  communicationPattern: string;
+  vulnerabilityLevel: 'low' | 'medium' | 'high' | 'critical';
+  stressIndicators: string[];
 }
 
 export interface WeekData {
@@ -288,6 +298,180 @@ export const monetizationPoints = [
   { week: 20, type: 'consultation', item: 'Consulta com Profiler Criminal', price: '$19.99' },
   { week: 24, type: 'priority', item: 'Análise Prioritária de Evidências', price: '$12.99' }
 ];
+
+// Dados psicológicos atualizados com base na consultoria do Dr. Marcos
+export const sarahProfile: PsychologyProfile = {
+  coreState: 'Complicated Grief + Professional Hypervigilance',
+  traumaResponse: 'hypervigilance',
+  copingMechanisms: [
+    'Work hyperfocus (16-18h/dia)',
+    'Over-documentation compulsiva',
+    'Control rituals e rotinas',
+    'Information hoarding',
+    'Social isolation'
+  ],
+  communicationPattern: 'Mensagens longas quando ativada, timing inconsistente, sharing compulsivo',
+  vulnerabilityLevel: 'critical',
+  stressIndicators: [
+    'Boundary blurring pessoal/profissional',
+    'Fact-checking obsessivo',
+    'Validation seeking constante',
+    'Emotional regulation através do trabalho'
+  ]
+};
+
+export const killerDeterioration = {
+  weeks1_4: {
+    state: 'Peak Control',
+    characteristics: 'Calm, confident, enjoying game',
+    stressLevel: 10,
+    behaviors: ['Meticulous planning', 'No rush', 'Enjoying investigation posts']
+  },
+  weeks5_8: {
+    state: 'Adaptation Stress',
+    characteristics: 'Media attention creating internal conflict',
+    stressLevel: 35,
+    behaviors: ['More cautious', 'Paranoid checking', 'Obsessive monitoring']
+  },
+  weeks9_11: {
+    state: 'Pressure Breakdown',
+    characteristics: 'National attention triggering narcissism vs survival',
+    stressLevel: 75,
+    behaviors: ['Mistakes increase', 'Less planning', 'Careless digital behavior']
+  },
+  week12: {
+    state: 'Final Collapse',
+    characteristics: 'Complete decompensation, mask falls',
+    stressLevel: 100,
+    behaviors: ['Desperate control attempts', 'Possible confession', 'Violence escalation risk']
+  }
+};
+
+export const communityTraumaProgression = {
+  weeks1_3: {
+    phase: 'Denial & Rationalization',
+    psychology: 'Random crimes, not connected',
+    youPopBehavior: 'Normal posting with occasional concern',
+    copingMechanism: 'Cognitive minimization of threat'
+  },
+  weeks4_6: {
+    phase: 'Recognition & Anxiety',
+    psychology: 'Awareness dawning, media connecting cases',
+    youPopBehavior: 'More safety-focused posts, check-ins',
+    copingMechanism: 'Increased community solidarity'
+  },
+  weeks7_9: {
+    phase: 'Hypervigilance & Fear',
+    psychology: 'National attention validates threat',
+    youPopBehavior: 'Defensive posting, privacy increases',
+    copingMechanism: 'Route changes, group activities'
+  },
+  weeks10_12: {
+    phase: 'Community Traumatization',
+    psychology: 'Collective trauma, everyone affected',
+    youPopBehavior: 'Some stop posting, others obsessively',
+    copingMechanism: 'Trust breakdown, isolation increase'
+  }
+};
+
+export const vulnerablePopulations = [
+  {
+    group: 'Young Adults',
+    risk: 'high',
+    reason: 'Primary demographic similarity to victims',
+    symptoms: ['Sleep problems', 'Hypervigilance', 'Social withdrawal']
+  },
+  {
+    group: 'Parents',
+    risk: 'high', 
+    reason: 'Protective anxiety for children',
+    symptoms: ['Overprotective behaviors', 'Anxiety about children safety', 'Guilt about not preventing']
+  },
+  {
+    group: 'Elderly',
+    risk: 'medium',
+    reason: 'Historical trauma may be retriggered',
+    symptoms: ['Increased isolation', 'Memory problems', 'Physical health decline']
+  },
+  {
+    group: 'Previous Trauma Survivors',
+    risk: 'critical',
+    reason: 'Retraumatization risk',
+    symptoms: ['PTSD symptom return', 'Dissociation', 'Substance use increase']
+  }
+];
+
+export const psychologyTypes = {
+  protagonistProfiles: [
+    {
+      type: 'Guilt-Ridden Friend',
+      psychology: 'Survivors guilt, missed warning signs',
+      behavior: 'Overcompensating helpfulness masking self-blame',
+      infoAccess: 'Victims personal secrets, relationship dynamics',
+      characterArc: 'Learning self-forgiveness vs spiraling depression'
+    },
+    {
+      type: 'Protective Parent', 
+      psychology: 'Hypervigilant parental anxiety',
+      behavior: 'Information gathering to protect own children',
+      infoAccess: 'Community gossip, family networks',
+      characterArc: 'Balancing protection with paranoia'
+    },
+    {
+      type: 'Conflicted Professional',
+      psychology: 'Professional ethics vs personal involvement',
+      behavior: 'Sharing information against protocol due to moral obligation',
+      infoAccess: 'Official records, procedural insights',
+      characterArc: 'Career vs conscience decision-making'
+    },
+    {
+      type: 'Suspicious Neighbor',
+      psychology: 'Hypervigilance mixed with social awkwardness',
+      behavior: 'Obsessive observation of others, conspiracy thinking', 
+      infoAccess: 'Behavioral patterns, unusual activities',
+      characterArc: 'Paranoia vs legitimate concerns'
+    },
+    {
+      type: 'Former Victim Survivor',
+      psychology: 'Trauma reactivation from previous experience',
+      behavior: 'Alternating between helping and self-protection',
+      infoAccess: 'Understanding predator behavior patterns',
+      characterArc: 'Using past trauma to help vs retraumatization'
+    }
+  ],
+  commercialProfiles: [
+    {
+      type: 'Opportunistic Entrepreneur',
+      psychology: 'Capitalizing on crisis while maintaining plausible altruism',
+      behavior: 'Offering services that sound helpful but cost money',
+      complexity: 'Genuine desire to help mixed with financial motivation'
+    },
+    {
+      type: 'Guilt-Motivated Service Provider', 
+      psychology: 'Using professional skills to assuage helplessness',
+      behavior: 'Providing services at cost/free due to community connection',
+      complexity: 'Professional competence with emotional investment'
+    }
+  ]
+};
+
+export const digitalBehaviorPatterns = {
+  normalPosting: {
+    patterns: ['Social connection seeking', 'Identity performance', 'Information sharing', 'Relationship maintenance'],
+    frequency: 'Regular, predictable',
+    tone: 'Casual, social'
+  },
+  traumaAffected: {
+    patterns: ['Hypervigilance documentation', 'Social support seeking', 'Identity fragmentation', 'Control attempts'],
+    frequency: 'Erratic, intense bursts',
+    tone: 'Emotional, urgent'
+  },
+  investigationAware: {
+    patterns: ['Self-censorship', 'Performance anxiety', 'Information filtering', 'Social policing'],
+    frequency: 'Decreased, careful',
+    tone: 'Guarded, calculated'
+  }
+};
 
 export function getWeekData(week: number): WeekData {
   const act = narrativeActs.find(a => week >= a.weeks[0] && week <= a.weeks[1]);

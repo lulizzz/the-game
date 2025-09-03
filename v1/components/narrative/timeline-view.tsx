@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { narrativeActs, getWeekData } from '@/lib/narrative-data';
+import { narrativeActs, getWeekData, killerDeterioration } from '@/lib/narrative-data';
 import { Calendar, Clock, Users, AlertTriangle, Skull, Eye, Lightbulb, Heart } from 'lucide-react';
 
 interface TimelineViewProps {
@@ -84,6 +84,65 @@ export default function TimelineView({ selectedWeek, onWeekSelect }: TimelineVie
             ))}
           </div>
         )}
+
+        {/* Estado Psicológico do Killer */}
+        <div className="space-y-3">
+          <h3 className="text-lg font-semibold text-gray-300 flex items-center gap-2">
+            <AlertTriangle className="w-5 h-5 text-red-400" />
+            Estado Psicológico do Serial Killer
+          </h3>
+          {(() => {
+            let killerState = null;
+            if (selectedWeek >= 1 && selectedWeek <= 4) {
+              killerState = killerDeterioration.weeks1_4;
+            } else if (selectedWeek >= 5 && selectedWeek <= 8) {
+              killerState = killerDeterioration.weeks5_8;
+            } else if (selectedWeek >= 9 && selectedWeek <= 11) {
+              killerState = killerDeterioration.weeks9_11;
+            } else if (selectedWeek === 12) {
+              killerState = killerDeterioration.week12;
+            }
+
+            if (killerState) {
+              return (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="bg-red-500/10 border border-red-500/30 rounded p-4"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="font-semibold text-red-300">{killerState.state}</h4>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm text-red-400">Estresse:</span>
+                      <div className="w-20 bg-gray-600 rounded-full h-2">
+                        <div 
+                          className="bg-red-500 h-2 rounded-full transition-all duration-500"
+                          style={{ width: `${killerState.stressLevel}%` }}
+                        />
+                      </div>
+                      <span className="text-sm text-red-300">{killerState.stressLevel}%</span>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-300 mb-3">{killerState.characteristics}</p>
+                  <div className="space-y-1">
+                    <div className="text-xs text-gray-400">Comportamentos observáveis:</div>
+                    {killerState.behaviors.map((behavior: string, behaviorIndex: number) => (
+                      <div key={behaviorIndex} className="text-xs text-gray-300 flex items-center gap-1">
+                        <div className="w-1 h-1 rounded-full bg-red-400" />
+                        {behavior}
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            }
+            return (
+              <div className="bg-gray-700/30 rounded p-4">
+                <p className="text-sm text-gray-400">Período pós-investigação</p>
+              </div>
+            );
+          })()}
+        </div>
       </div>
 
       {/* Timeline Visual */}
