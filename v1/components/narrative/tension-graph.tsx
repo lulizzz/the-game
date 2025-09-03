@@ -6,8 +6,8 @@ import { getWeekData, narrativeActs, tensionCycles } from '@/lib/narrative-data'
 import { TrendingUp, AlertTriangle, Activity } from 'lucide-react';
 
 export default function TensionGraph() {
-  // Gerar dados de tensão para todas as semanas
-  const tensionData = Array.from({ length: 28 }, (_, i) => {
+  // Gerar dados de tensão para 12 semanas
+  const tensionData = Array.from({ length: 12 }, (_, i) => {
     const week = i + 1;
     const weekData = getWeekData(week);
     const act = narrativeActs.find(a => week >= a.weeks[0] && week <= a.weeks[1]);
@@ -60,7 +60,7 @@ export default function TensionGraph() {
           Curva de Tensão Narrativa
         </h2>
         <p className="text-gray-400">
-          Análise da evolução da tensão e intensidade emocional ao longo das 28 semanas
+          Análise da evolução da tensão e intensidade emocional ao longo de 12 semanas compactas
         </p>
       </div>
 

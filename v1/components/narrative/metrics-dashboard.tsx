@@ -28,12 +28,12 @@ export default function MetricsDashboard() {
     { week: 24, revenue: 12.99, type: 'priority' }
   ];
 
-  // Distribuição de personagens
+  // Distribuição de personagens - TIMELINE COMPACTO
   const characterDistribution = [
-    { name: 'Círculo Interno', value: 10, color: '#10b981' },
-    { name: 'Círculo Social', value: 20, color: '#3b82f6' },
-    { name: 'Círculo Expandido', value: 25, color: '#f59e0b' },
-    { name: 'Círculo Final', value: 10, color: '#ef4444' }
+    { name: 'Círculo Interno', value: 8, color: '#10b981' },
+    { name: 'Círculo Social', value: 12, color: '#3b82f6' },
+    { name: 'Círculo Comercial', value: 8, color: '#f59e0b' },
+    { name: 'Círculo Final', value: 8, color: '#ef4444' }
   ];
 
   // Distribuição de informações
@@ -108,8 +108,8 @@ export default function MetricsDashboard() {
               <p className="text-sm text-gray-400">IA Conversacional</p>
             </div>
           </div>
-          <div className="text-3xl font-bold text-white mb-2">40-65</div>
-          <p className="text-sm text-blue-400">Introdução escalonada</p>
+          <div className="text-3xl font-bold text-white mb-2">36</div>
+          <p className="text-sm text-blue-400">Introdução acelerada</p>
         </motion.div>
 
         <motion.div
@@ -124,11 +124,11 @@ export default function MetricsDashboard() {
             </div>
             <div>
               <h3 className="font-semibold text-white">Duração</h3>
-              <p className="text-sm text-gray-400">Experiência completa</p>
+              <p className="text-sm text-gray-400">Experiência compacta</p>
             </div>
           </div>
-          <div className="text-3xl font-bold text-white mb-2">28</div>
-          <p className="text-sm text-purple-400">Semanas (~7 meses)</p>
+          <div className="text-3xl font-bold text-white mb-2">12</div>
+          <p className="text-sm text-purple-400">Semanas (~3 meses)</p>
         </motion.div>
 
         <motion.div

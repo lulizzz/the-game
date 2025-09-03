@@ -50,148 +50,150 @@ export interface WeekData {
   tensionLevel: number;
 }
 
-// Dados da narrativa estruturados
+// Dados da narrativa estruturados - ARQUITETURA COMPACTA 12 SEMANAS
 export const narrativeActs: Act[] = [
   {
     id: 'act1',
     name: 'ATO I - INSERÇÃO',
-    weeks: [1, 4],
-    description: 'Gancho inicial e estabelecimento do caso',
+    weeks: [1, 3],
+    description: 'Gancho inicial: Sarah contacta jogador, primeira morte ativa',
     color: '#10b981',
-    charactersIntroduced: 12,
+    charactersIntroduced: 8,
     events: [
       {
         id: 'e1',
         week: 1,
         type: 'character_intro',
-        title: 'Contato Inicial',
-        description: 'Sarah Soares contacta o jogador via WhatsApp após QR Code',
+        title: 'Contato Inicial - QR Code',
+        description: 'Sarah Soares encontra jogador via QR Code desesperada após morte da Marina',
         impact: 'critical',
         characters: ['Sarah Soares']
       },
       {
         id: 'e2',
-        week: 2,
+        week: 1,
         type: 'discovery',
-        title: 'Caso Marina',
-        description: 'Detalhes sobre o assassinato de Marina Soares',
+        title: 'Caso Marina Revelado',
+        description: 'Sarah apresenta evidências que irmã foi assassinada, não acidente',
         impact: 'high'
       },
       {
         id: 'e3',
-        week: 3,
-        type: 'death',
-        title: 'Segunda Vítima',
-        description: 'Serial killer mata durante investigação inicial',
-        impact: 'critical'
+        week: 2,
+        type: 'character_intro',
+        title: 'Círculo Interno',
+        description: '7 personagens próximos à Marina: família, amigos, colegas',
+        impact: 'medium',
+        characters: ['Detective Silva', 'João Costa', 'Ana Paula']
       },
       {
         id: 'e4',
-        week: 4,
-        type: 'reveal',
-        title: 'Padrão Identificado',
-        description: 'Primeira evidência de serial killer em ação',
-        impact: 'high'
+        week: 3,
+        type: 'death',
+        title: 'Segunda Vítima - Escalação',
+        description: 'Serial killer mata durante investigação, confirmando padrão',
+        impact: 'critical'
       }
     ]
   },
   {
     id: 'act2',
     name: 'ATO II - EXPANSÃO',
-    weeks: [5, 16],
-    description: 'Investigação profunda e expansão da rede',
-    color: '#3b82f6',
-    charactersIntroduced: 25,
+    weeks: [4, 8],
+    description: 'Rede social expande, múltiplas mortes, atenção nacional',
+    color: '#3b82f6', 
+    charactersIntroduced: 20,
     events: [
       {
         id: 'e5',
-        week: 6,
+        week: 4,
         type: 'character_intro',
-        title: 'Círculo Social',
-        description: '15 novos personagens conectados às vítimas',
+        title: 'Rede Social Expandida',
+        description: '12 novos personagens via conexões das vítimas',
         impact: 'medium',
-        characters: ['Amigos', 'Colegas', 'Vizinhos']
+        characters: ['Vizinhos', 'Colegas', 'Conhecidos']
       },
       {
         id: 'e6',
-        week: 8,
+        week: 5,
         type: 'death',
         title: 'Terceira Vítima',
-        description: 'Escalação da atividade do serial killer',
+        description: 'Morte semanal estabelece padrão de 1 morte/semana',
         impact: 'critical'
       },
       {
         id: 'e7',
-        week: 10,
+        week: 6,
         type: 'discovery',
-        title: 'Conexão Oculta',
-        description: 'Link entre vítimas descoberto',
+        title: 'Atenção da Mídia',
+        description: 'Caso ganha atenção nacional, pressão no killer aumenta',
         impact: 'high'
       },
       {
         id: 'e8',
-        week: 12,
-        type: 'pulse',
-        title: 'Ameaça Direta',
-        description: 'Serial killer envia mensagem indireta ao jogador',
-        impact: 'high'
+        week: 7,
+        type: 'death',
+        title: 'Quarta Vítima',
+        description: 'Killer sob pressão, comportamento começa a se degradar',
+        impact: 'critical'
       },
       {
         id: 'e9',
-        week: 14,
-        type: 'death',
-        title: 'Quarta Vítima',
-        description: 'Vítima conectada diretamente à investigação',
-        impact: 'critical'
+        week: 8,
+        type: 'character_intro',
+        title: 'Especialistas e Comerciais',
+        description: '8 personagens comerciais oferecem serviços de investigação',
+        impact: 'medium',
+        characters: ['Peritos', 'Consultores', 'Investigadores privados']
       }
     ]
   },
   {
     id: 'act3',
     name: 'ATO III - CONVERGÊNCIA',
-    weeks: [17, 24],
-    description: 'Afunilamento e tensão máxima',
+    weeks: [9, 11],
+    description: 'Killer em colapso, evidências convergem, countdown final',
     color: '#f59e0b',
-    charactersIntroduced: 10,
+    charactersIntroduced: 6,
     events: [
       {
         id: 'e10',
-        week: 17,
-        type: 'reveal',
-        title: 'Suspeitos Finais',
-        description: 'Lista reduzida a 5 possíveis assassinos',
-        impact: 'high'
+        week: 9,
+        type: 'death',
+        title: 'Quinta Vítima - Desespero',
+        description: 'Killer em breakdown psicológico, mata de forma mais descuidada',
+        impact: 'critical'
       },
       {
         id: 'e11',
-        week: 19,
+        week: 9,
         type: 'pulse',
-        title: 'Assassino Sabe',
-        description: 'Evidências que o killer sabe da investigação',
+        title: 'Killer Consciente',
+        description: 'Sinais que o assassino sabe da investigação e monitora YouPop!',
         impact: 'critical'
       },
       {
         id: 'e12',
-        week: 20,
-        type: 'death',
-        title: 'Quinta Vítima - Aceleração',
-        description: 'Killer acelera timeline por pressão',
-        impact: 'critical'
+        week: 10,
+        type: 'reveal',
+        title: 'Suspeitos Finais',
+        description: 'Evidências convergem para 3-5 suspeitos principais',
+        impact: 'high'
       },
       {
         id: 'e13',
-        week: 22,
+        week: 10,
         type: 'discovery',
-        title: 'Motivação Revelada',
-        description: 'Padrão psicológico do assassino descoberto',
+        title: 'Padrão Psicológico',
+        description: 'Motivação e método do killer finalmente compreendidos',
         impact: 'critical'
       },
       {
         id: 'e14',
-        week: 24,
+        week: 11,
         type: 'reveal',
-        title: 'Countdown Iniciado',
-        description: 'Próxima vítima será em 72 horas',
+        title: 'Countdown - 72h',
+        description: 'Próxima vítima será morta em 72 horas - decisão final necessária',
         impact: 'critical'
       }
     ]
@@ -199,104 +201,135 @@ export const narrativeActs: Act[] = [
   {
     id: 'act4',
     name: 'ATO IV - RESOLUÇÃO',
-    weeks: [25, 28],
-    description: 'Acusação final e consequências',
+    weeks: [12, 12],
+    description: 'Semana final: acusação, confronto, consequências',
     color: '#ef4444',
-    charactersIntroduced: 5,
+    charactersIntroduced: 2,
     events: [
       {
         id: 'e15',
-        week: 25,
+        week: 12,
         type: 'reveal',
-        title: 'Decisão Final',
-        description: 'Jogador deve apresentar as 3 informações',
+        title: 'Acusação Final',
+        description: 'Jogador apresenta as 3 informações críticas e identifica killer',
         impact: 'critical'
       },
       {
         id: 'e16',
-        week: 26,
+        week: 12,
         type: 'reveal',
-        title: 'Confronto',
-        description: 'Identidade do assassino é revelada',
+        title: 'Confronto e Revelação',
+        description: 'Killer é confrontado, verdade completa emerge',
         impact: 'critical'
       },
       {
         id: 'e17',
-        week: 27,
+        week: 12,
         type: 'reveal',
-        title: 'Consequências',
-        description: 'Resultado da investigação - sucesso ou fracasso',
+        title: 'Consequências Imediatas',
+        description: 'Sucesso salva próxima vítima / Fracasso resulta em mais uma morte',
         impact: 'critical'
       },
       {
         id: 'e18',
-        week: 28,
+        week: 12,
         type: 'reveal',
-        title: 'Epílogo',
-        description: 'Destino dos personagens sobreviventes',
+        title: 'Epílogo e Impacto',
+        description: 'Destino dos personagens, trauma comunitário, Sarah\'s recovery',
         impact: 'medium'
       }
     ]
   }
 ];
 
+// REDISTRIBUIÇÃO COMPACTA - 36 personagens em 12 semanas
 export const characterCircles = {
   internal: {
     name: 'Círculo Interno',
-    count: 10,
+    count: 8,
     weeks: [1, 2],
-    description: 'Personagens iniciais diretamente conectados ao caso',
+    description: 'Personagens iniciais: Sarah + 7 próximos à Marina',
     characters: [
-      'Sarah Soares - Irmã da vítima',
+      'Sarah Soares - Irmã da vítima (jornalista)',
       'Detetive Silva - Investigador oficial',
       'Dr. Martinez - Médico legista',
       'João Costa - Namorado de Marina',
       'Ana Paula - Melhor amiga de Marina',
       'Roberto Alves - Chefe de Marina',
       'Lucia Santos - Vizinha que ouviu gritos',
-      'Pedro Lima - Último a ver Marina viva',
-      'Carla Mendes - Colega de trabalho',
-      'Tiago Ferreira - Ex-namorado de Marina'
+      'Pedro Lima - Último a ver Marina viva'
     ]
   },
   social: {
     name: 'Círculo Social',
-    count: 20,
-    weeks: [3, 8],
-    description: 'Amigos, colegas e conhecidos das vítimas',
-    characters: []
+    count: 12,
+    weeks: [3, 5],
+    description: 'Rede social das vítimas expandida rapidamente',
+    characters: [
+      'Carla Mendes - Colega de trabalho',
+      'Tiago Ferreira - Ex-namorado de Marina',
+      'Prof. Helena - Professora da faculdade',
+      'Miguel Santos - Vizinho do prédio',
+      'Fernanda Lima - Amiga da academia',
+      'Carlos Ramos - Colega do João',
+      'Patricia Souza - Prima da Ana Paula',
+      'Ricardo Neves - Bartender do local',
+      'Juliana Costa - Irmã do João',
+      'André Oliveira - Amigo do grupo',
+      'Monica Pereira - Colega da Sarah',
+      'Diego Almeida - Fotógrafo freelancer'
+    ]
   },
-  expanded: {
-    name: 'Círculo Expandido',
-    count: 25,
-    weeks: [9, 20],
-    description: 'Conexões indiretas e especialistas',
-    characters: []
+  commercial: {
+    name: 'Círculo Comercial',
+    count: 8,
+    weeks: [6, 8],
+    description: 'Especialistas e serviços investigativos',
+    characters: [
+      'Dra. Amanda - Perita criminal privada',
+      'Marcos Tech - Especialista em análise digital',
+      'Investigador Bruno - PI experiente',
+      'Laura Forense - Analista de evidências',
+      'Prof. Eduardo - Profiler comportamental',
+      'Técnico Raul - Especialista em segurança',
+      'Detetive Clara - Ex-policial consultora',
+      'Perito João - Análise laboratorial expressa'
+    ]
   },
   final: {
     name: 'Círculo Final',
-    count: 10,
-    weeks: [21, 26],
-    description: 'Personagens chave para resolução',
-    characters: []
+    count: 8,
+    weeks: [9, 12],
+    description: 'Personagens críticos para resolução + suspeitos',
+    characters: [
+      'Testemunha X - Informação crucial',
+      'Suspeito A - Conexão com todas as vítimas',
+      'Suspeito B - Comportamento suspeito',
+      'Suspeito C - Álibis questionáveis',
+      'Informante - Conhece segredos do killer',
+      'Especialista Y - Decodifica padrão final',
+      'Personagem Chave - Última peça do puzzle',
+      'Survivor - Potencial próxima vítima'
+    ]
   }
 };
 
+// CICLOS DE TENSÃO COMPACTOS - 12 SEMANAS
 export const tensionCycles = [
-  { name: 'Descoberta', weeks: [1, 5, 9, 13, 17, 21, 25], description: 'Novas pistas e esperança' },
-  { name: 'Análise', weeks: [2, 6, 10, 14, 18, 22, 26], description: 'Processamento e reflexão' },
-  { name: 'Revelação', weeks: [3, 7, 11, 15, 19, 23, 27], description: 'Plot twists e paranoia' },
-  { name: 'Conexão', weeks: [4, 8, 12, 16, 20, 24, 28], description: 'Desenvolvimento emocional' }
+  { name: 'Descoberta', weeks: [1, 4, 7, 10], description: 'Novas pistas, personagens, esperança' },
+  { name: 'Análise', weeks: [2, 5, 8, 11], description: 'Processamento intensivo, conexões' },
+  { name: 'Revelação', weeks: [3, 6, 9, 12], description: 'Plot twists, mortes, paranoia crescente' }
 ];
 
+// MONETIZAÇÃO ACELERADA - 12 SEMANAS  
 export const monetizationPoints = [
-  { week: 3, type: 'analysis', item: 'Análise Laboratorial Expressa', price: '$4.99' },
-  { week: 5, type: 'info', item: 'Dossiê Completo de Suspeito', price: '$2.99' },
-  { week: 8, type: 'tool', item: 'Software de Análise de Padrões', price: '$9.99' },
-  { week: 12, type: 'service', item: 'Investigador Particular - 1 semana', price: '$14.99' },
-  { week: 16, type: 'access', item: 'Acesso a Arquivos Policiais', price: '$7.99' },
-  { week: 20, type: 'consultation', item: 'Consulta com Profiler Criminal', price: '$19.99' },
-  { week: 24, type: 'priority', item: 'Análise Prioritária de Evidências', price: '$12.99' }
+  { week: 2, type: 'analysis', item: 'Análise Laboratorial Expressa', price: '$4.99' },
+  { week: 3, type: 'info', item: 'Dossiê Completo de Suspeito', price: '$2.99' },
+  { week: 5, type: 'tool', item: 'Software de Análise de Padrões', price: '$9.99' },
+  { week: 7, type: 'service', item: 'Investigador Particular - 2 semanas', price: '$19.99' },
+  { week: 8, type: 'access', item: 'Acesso a Arquivos Policiais', price: '$7.99' },
+  { week: 10, type: 'consultation', item: 'Consulta com Profiler Criminal', price: '$24.99' },
+  { week: 11, type: 'priority', item: 'Análise Prioritária URGENTE', price: '$19.99' }
 ];
 
 // Dados psicológicos atualizados com base na consultoria do Dr. Marcos
@@ -478,12 +511,19 @@ export function getWeekData(week: number): WeekData {
   const events = act?.events.filter(e => e.week === week) || [];
   const intensity = tensionCycles.find(c => c.weeks.includes(week))?.name.toLowerCase() as WeekData['intensity'];
   
-  // Calculate tension based on week and events
-  const baseTension = Math.min(week * 3, 75);
+  // Calculate tension for 12-week timeline (more intense progression)
+  const baseTension = Math.min(week * 7, 84); // Accelerated base tension
   const eventTension = events.reduce((sum, e) => {
-    const impactValue = { low: 5, medium: 10, high: 20, critical: 30 }[e.impact];
+    const impactValue = { low: 5, medium: 10, high: 20, critical: 35 }[e.impact];
     return sum + impactValue;
   }, 0);
+  
+  // Add killer deterioration bonus
+  let killerStress = 0;
+  if (week >= 1 && week <= 4) killerStress = 5;
+  else if (week >= 5 && week <= 8) killerStress = 15;
+  else if (week >= 9 && week <= 11) killerStress = 25;
+  else if (week === 12) killerStress = 35;
   
   return {
     week,
@@ -491,7 +531,7 @@ export function getWeekData(week: number): WeekData {
     intensity: intensity || 'discovery',
     events,
     newCharacters: [],
-    playerActions: Math.floor(Math.random() * 10) + 5,
-    tensionLevel: Math.min(baseTension + eventTension, 100)
+    playerActions: Math.floor(Math.random() * 15) + 8, // More actions in compact timeline
+    tensionLevel: Math.min(baseTension + eventTension + killerStress, 100)
   };
 }

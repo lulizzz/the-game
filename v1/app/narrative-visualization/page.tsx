@@ -20,7 +20,7 @@ export default function NarrativeVisualization() {
             THE GAME - Visualização Narrativa
           </h1>
           <p className="text-gray-400 text-lg">
-            Arquitetura completa da investigação serial killer com análise psicológica detalhada - 12 semanas compactas
+            Arquitetura compacta da investigação serial killer - 12 semanas intensas com 36 personagens e análise psicológica detalhada
           </p>
         </header>
 

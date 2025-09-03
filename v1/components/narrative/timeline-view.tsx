@@ -11,7 +11,7 @@ interface TimelineViewProps {
 }
 
 export default function TimelineView({ selectedWeek, onWeekSelect }: TimelineViewProps) {
-  const weeks = Array.from({ length: 28 }, (_, i) => i + 1);
+  const weeks = Array.from({ length: 12 }, (_, i) => i + 1);
   
   const getEventIcon = (type: string) => {
     switch (type) {
@@ -147,13 +147,13 @@ export default function TimelineView({ selectedWeek, onWeekSelect }: TimelineVie
 
       {/* Timeline Visual */}
       <div className="bg-gray-800/30 rounded-lg p-6 border border-gray-700">
-        <h3 className="text-xl font-semibold mb-6">Timeline Completo - 28 Semanas</h3>
+        <h3 className="text-xl font-semibold mb-6">Timeline Compacto - 12 Semanas</h3>
         
         <div className="relative">
           {/* Linha de fundo dos atos */}
           <div className="flex mb-4">
             {narrativeActs.map((act) => {
-              const width = ((act.weeks[1] - act.weeks[0] + 1) / 28) * 100;
+              const width = ((act.weeks[1] - act.weeks[0] + 1) / 12) * 100;
               return (
                 <div
                   key={act.id}
@@ -169,7 +169,7 @@ export default function TimelineView({ selectedWeek, onWeekSelect }: TimelineVie
           </div>
 
           {/* Grid de semanas */}
-          <div className="grid grid-cols-14 gap-1 lg:grid-cols-28">
+          <div className="grid grid-cols-6 gap-2 lg:grid-cols-12">
             {weeks.map((week) => {
               const weekData = getWeekData(week);
               const isSelected = week === selectedWeek;
